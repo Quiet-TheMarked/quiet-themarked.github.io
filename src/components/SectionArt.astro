@@ -1,0 +1,6 @@
+---
+const {section}=Astro.props;
+---
+<svg class="section-art" viewBox="0 0 180 66" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1">
+{section==='systems'?<><rect x="61" y="14" width="58" height="38"/><rect x="67" y="20" width="46" height="26"/><path d="M30 33H61M119 33H150M90 3V14M90 52V63M25 25h16v16H25ZM139 25h16v16h-16Z M74 27h22M74 32h32M74 37h15"/></>:section==='elements'?<><path d="M90 5 132 26 90 47 48 26ZM48 35 90 56 132 35M48 44 90 65 132 44M90 5V47M48 26h84"/><circle cx="90" cy="26" r="9"/><path d="M20 26H40M140 26H160" stroke-dasharray="2 3"/></>:<><path d="M47 50 78 15 108 47 144 20M47 50 108 47M78 15 144 20"/><circle cx="47" cy="50" r="8"/><circle cx="78" cy="15" r="7"/><circle cx="108" cy="47" r="11"/><circle cx="144" cy="20" r="6"/><path d="M10 61H170M20 6v50" stroke-dasharray="2 4"/></>}
+</g></svg>

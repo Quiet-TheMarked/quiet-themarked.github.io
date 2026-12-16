@@ -36,3 +36,14 @@ Initial live inspection: authenticated GitHub account Quiet-TheMarked; the targe
 No remaining website identity or internationalization blocker was observed. Existing repository privacy, implementation histories and remotes remain unchanged. Empty Notes and Research await separately authorized owner material; no placeholder entries are published.
 
 The separate GitHub profile Website field remains blank: the authenticated CLI token lacks the required `user` scope, and browser access is unavailable. The owner can set Website to `https://quiet-themarked.github.io/` at https://github.com/settings/profile . The profile README already contains the working website link. No credentials or broader account permissions were requested.
+
+## QTM-WEB-002 — Visual refinement and Relationship Graph Explorer
+
+- Revised the existing shared styles and components; retained bilingual routing, content collections, privacy gates and the Pages workflow. No dependencies added.
+- Added procedural SVG grain, subtle scanlines, localized green illumination, layered fine panel borders, stronger directory/navigation typography and denser desktop spacing.
+- Replaced the initial botanical wireframe with an original scientific SVG plate: filled leaf silhouettes, curved veins, stippling, an enlarged detail and navigable annotations. Section tiles now have original systems/components/relationships diagrams.
+- Featured LACUNA with a genuine screenshot captured from its public reader. Private application screenshots containing local paths were excluded. The image is a dated interface view, not a live status claim.
+- Added the Relationship Graph Explorer in both languages. It derives published relationships, supports keyboard/node/neighbor selection, accepts JSON or CSV from a local file or pasted text, validates IDs and references, and limits input to 100 KB / 200 nodes / 500 edges. Imported URLs are discarded; labels use text nodes. Processing remains in browser memory with no upload or persistence. Circular edges are displayed without directional arrows; a full-label selector supports dense graphs.
+- Preserved the Text Workbench. Type check and static build pass. Local browser verification covers bilingual graph navigation, JSON/CSV and file imports, malformed references, keyboard interaction, no input transmission, Text Workbench regression and layouts at 320/390/768/1024/1536 pixels.
+- Directly compared desktop screenshots with the supplied reference; corrected protruding leaf veins, reduced desktop plate height and masthead spacing, and moved import controls below the graph into a disclosure. Desktop and mobile screenshots retained outside the public source tree.
+- Deployment of this revision is pending the final push and Actions result; the existing initial release remains live until then.

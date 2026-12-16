@@ -1,0 +1,4 @@
+export const graphUI={
+'en-US':{site:'Website relationships',load:'Load graph',file:'Open JSON or CSV file',input:'JSON or CSV graph data',select:'Select a node',nodes:'nodes',edges:'edges',neighbors:'Connected entries',open:'Open published entry',invalid:'Invalid graph. Use unique node IDs and edges with existing source/target IDs. Limits: 200 nodes, 500 edges, 100 KB.',empty:'No connected nodes.',format:'Format',clear:'Clear selection'},
+'pt-BR':{site:'Relações do site',load:'Carregar grafo',file:'Abrir arquivo JSON ou CSV',input:'Dados do grafo em JSON ou CSV',select:'Selecione um nó',nodes:'nós',edges:'arestas',neighbors:'Entradas conectadas',open:'Abrir entrada publicada',invalid:'Grafo inválido. Use IDs únicos e arestas com IDs de origem/destino existentes. Limites: 200 nós, 500 arestas, 100 KB.',empty:'Nenhum nó conectado.',format:'Formato',clear:'Limpar seleção'}
+};

@@ -1,0 +1,22 @@
+---
+import {graphUI} from '../graph-i18n';
+import {type Locale} from '../i18n';
+import {entryPath,relatedEntries,type Entry} from '../lib/content';
+const {locale,all}=Astro.props as {locale:Locale;all:Entry[]};const t=graphUI[locale];
+const entries=all.filter(e=>e.data.locale===locale);
+const nodes=entries.map(e=>({id:e.data.key,label:e.data.title,url:entryPath(e)}));
+const pairs=new Set<string>();const edges=entries.flatMap(e=>relatedEntries(e,all).flatMap(r=>{const key=[e.data.key,r.data.key].sort().join(':');if(pairs.has(key))return [];pairs.add(key);return [{source:e.data.key,target:r.data.key}];}));
+---
+<section class="graph-tool" data-graph data-strings={JSON.stringify(t)}>
+<div class="actions"><button data-site>{t.site}</button><button data-reset>{t.clear}</button></div>
+<p data-graph-status role="status" aria-live="polite"></p>
+<svg class="graph-canvas" viewBox="0 0 700 560" aria-label={t.site} role="group"></svg>
+<label for="graph-node">{t.select}</label><select id="graph-node"></select>
+<div data-detail></div>
+<details class="graph-import"><summary>{t.input}</summary><label for="graph-format">{t.format}</label><select id="graph-format"><option>JSON</option><option>CSV</option></select>
+<label for="graph-file">{t.file}</label><input id="graph-file" type="file" accept=".json,.csv,application/json,text/csv"/>
+<label for="graph-input">{t.input}</label><textarea id="graph-input" rows="5" maxlength="100000" spellcheck="false"></textarea><button data-load>{t.load}</button>
+</details>
+<script type="application/json" data-site-graph set:html={JSON.stringify({nodes,edges}).replace(/</g,'\\u003c')}/>
+</section>
+<script>import '../scripts/graph';</script>

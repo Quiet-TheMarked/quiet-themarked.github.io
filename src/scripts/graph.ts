@@ -1,0 +1,31 @@
+import {graphUI} from '../graph-i18n';
+type Node={id:string;label:string;url?:string};type Edge={source:string;target:string};type Graph={nodes:Node[];edges:Edge[]};
+// CSV state machine supports escaped quotes and quoted newlines; no evaluation or HTML insertion.
+export function csvRows(text:string){const rows:string[][]=[];let row:string[]=[],field='',quoted=false;
+ for(let i=0;i<text.length;i++){const c=text[i];if(c==='"'){if(quoted&&text[i+1]==='"'){field+='"';i++;}else if(!quoted&&field!=='')throw Error();else quoted=!quoted;}else if(c===','&&!quoted){row.push(field);field='';}else if((c==='\n'||c==='\r')&&!quoted){if(c==='\r'&&text[i+1]==='\n')i++;row.push(field);if(row.some(v=>v.trim()))rows.push(row);row=[];field='';}else field+=c;}
+ if(quoted)throw Error();row.push(field);if(row.some(v=>v.trim()))rows.push(row);return rows;
+}
+export function parseGraph(text:string,format:string):Graph{
+ if(new TextEncoder().encode(text).length>100000)throw Error();let raw:Graph;
+ if(format==='JSON')raw=JSON.parse(text);else{
+  const [header,...rows]=csvRows(text.replace(/^\uFEFF/,''));if(!header)throw Error();const a=header.indexOf('source'),b=header.indexOf('target'),al=header.indexOf('sourceLabel'),bl=header.indexOf('targetLabel');if(a<0||b<0)throw Error();const nodes=new Map<string,Node>();const edges=rows.map(row=>{const source=row[a]?.trim(),target=row[b]?.trim();if(!source||!target)throw Error();nodes.set(source,{id:source,label:row[al]||source});nodes.set(target,{id:target,label:row[bl]||target});return {source,target};});raw={nodes:[...nodes.values()],edges};
+ }
+ if(!raw||!Array.isArray(raw.nodes)||!Array.isArray(raw.edges)||raw.nodes.length<1||raw.nodes.length>200||raw.edges.length>500)throw Error();
+ const nodes=raw.nodes.map(n=>{if(!n||typeof n.id!=='string'||!n.id.trim()||n.id.length>160|| (n.label!==undefined&&typeof n.label!=='string'))throw Error();return {id:n.id,label:(n.label||n.id).slice(0,240)};});const ids=new Set(nodes.map(n=>n.id));if(ids.size!==nodes.length)throw Error();
+ const edges=raw.edges.map(e=>{if(!e||!ids.has(e.source)||!ids.has(e.target))throw Error();return {source:e.source,target:e.target};});return {nodes,edges};
+}
+const root=document.querySelector<HTMLElement>('[data-graph]');
+if(root){const t=JSON.parse(root.dataset.strings!) as typeof graphUI['en-US'];const original=JSON.parse(root.querySelector('[data-site-graph]')!.textContent!) as Graph;let graph=original;
+ const svg=root.querySelector<SVGSVGElement>('svg')!,input=root.querySelector<HTMLTextAreaElement>('textarea')!,format=root.querySelector<HTMLSelectElement>('#graph-format')!,select=root.querySelector<HTMLSelectElement>('#graph-node')!,detail=root.querySelector<HTMLElement>('[data-detail]')!,status=root.querySelector<HTMLElement>('[data-graph-status]')!;
+ const el=(tag:string,attrs:Record<string,string>,parent:Element)=>{const e=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);parent.append(e);return e;};
+ function choose(id:string){select.value=id;detail.replaceChildren();const node=graph.nodes.find(n=>n.id===id);const neighbors=new Set(graph.edges.flatMap(e=>e.source===id?[e.target]:e.target===id?[e.source]:[]));
+ svg.querySelectorAll('[data-id]').forEach(e=>{e.classList.toggle('selected',e.getAttribute('data-id')===id);e.setAttribute('aria-pressed',String(e.getAttribute('data-id')===id));e.classList.toggle('neighbor',neighbors.has(e.getAttribute('data-id')!));});
+ if(!node)return;const h=document.createElement('h3');h.textContent=node.label;detail.append(h);if(node.url){const a=document.createElement('a');a.href=node.url;a.textContent=t.open+' →';detail.append(a);}const title=document.createElement('p');title.textContent=t.neighbors;detail.append(title);const list=document.createElement('ul');for(const n of graph.nodes.filter(n=>neighbors.has(n.id))){const li=document.createElement('li'),b=document.createElement('button');b.textContent=n.label;b.onclick=()=>choose(n.id);li.append(b);list.append(li);}detail.append(list);if(!neighbors.size){const p=document.createElement('p');p.textContent=t.empty;detail.append(p);}}
+ function render(){svg.replaceChildren();select.replaceChildren();const prompt=document.createElement('option');prompt.value='';prompt.textContent=t.select;select.append(prompt);const coords=new Map(graph.nodes.map((n,i)=>{const angle=i*2*Math.PI/graph.nodes.length-Math.PI/2;return [n.id,{x:350+245*Math.cos(angle),y:280+220*Math.sin(angle)}];}));
+ for(const e of graph.edges){const a=coords.get(e.source)!,b=coords.get(e.target)!;el('line',{x1:''+a.x,y1:''+a.y,x2:''+b.x,y2:''+b.y,class:'graph-edge'},svg);}
+ for(const n of graph.nodes){const c=coords.get(n.id)!;const g=el('g',{'data-id':n.id,tabindex:'0',role:'button','aria-label':n.label},svg);el('circle',{cx:''+c.x,cy:''+c.y,r:'9'},g);const title=el('title',{},g);title.textContent=n.label;const text=el('text',{x:''+c.x,y:''+(c.y+24),'text-anchor':'middle'},g);text.textContent=n.label.length>21?n.label.slice(0,19)+'…':n.label;g.addEventListener('click',()=>choose(n.id));g.addEventListener('keydown',e=>{if((e as KeyboardEvent).key==='Enter'||(e as KeyboardEvent).key===' '){e.preventDefault();choose(n.id);}});const option=document.createElement('option');option.value=n.id;option.textContent=n.label;select.append(option);}
+ status.textContent=`${graph.nodes.length} ${t.nodes} · ${graph.edges.length} ${t.edges}`;choose('');}
+ const load=()=>{try{graph=parseGraph(input.value,format.value);render();}catch{status.textContent=t.invalid;}};
+ root.querySelector('[data-load]')!.addEventListener('click',load);select.addEventListener('change',()=>choose(select.value));root.querySelector('[data-site]')!.addEventListener('click',()=>{graph=original;input.value='';root!.querySelector<HTMLInputElement>('#graph-file')!.value='';render();});root.querySelector('[data-reset]')!.addEventListener('click',()=>choose(''));
+ root.querySelector<HTMLInputElement>('#graph-file')!.addEventListener('change',async e=>{const file=(e.target as HTMLInputElement).files?.[0];if(!file)return;if(file.size>100000){status.textContent=t.invalid;return;}try{input.value=await file.text();format.value=file.name.toLowerCase().endsWith('.csv')?'CSV':'JSON';load();}catch{status.textContent=t.invalid;}});render();
+}

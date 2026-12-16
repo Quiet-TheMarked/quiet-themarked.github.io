@@ -45,10 +45,16 @@ For a translation, reuse the stable `key` and section, set the target `locale`, 
 
 Connect entries through stable `related` keys; relationships are shown in both directions within the selected language. Use topic identifiers defined in the centralized topic dictionary. Dates and counts are formatted with `Intl` for the current locale. Search uses only the selected language's approved public content, including body text and localized topics, with accent-insensitive token matching and a content-type filter.
 
-Add only publication-safe assets to `public/`; record third-party licenses and attribution if any. The branching SVG, technical diagram, favicon and social images are original site artwork. The featured illustration is a conceptual PDF/audio diagram, not a screenshot of software.
+Add only publication-safe assets to `public/`; record third-party licenses and attribution if any. The scientific branch plate, section diagrams, procedural grain, favicon and social images are original site artwork. The featured image is an actual screenshot of the public LACUNA reader, captured for this release; it is a dated interface view, not a live status indicator. No private application screenshots are included.
 
 ## Disclosure boundary
 
 The public site source is intentionally public. Project implementations and their histories remain separate. This website identity and internationalization addendum does not change any existing repository visibility, namespace or deployment integration. No private notebook, Research manuscript, CV, binary or unapproved Note is included.
 
 The site uses system fonts, no analytics and no external client-side dependencies. Language preference is the only persistent storage used by this site. Hosting remains subject to GitHub's own operation.
+
+## Relationship Graph Explorer
+
+Available at `/sandbox/relationship-graph/` and `/pt-br/sandbox/relationship-graph/`. The instrument derives nodes and deduplicated relationships from approved published content in the selected language. A circular SVG graph, keyboard controls, a full-label selector and neighbor buttons support exploration. Imported data stays in browser memory and is never persisted or uploaded. Imported URL properties are discarded.
+
+Import JSON with `nodes: [{id, label?}]` and `edges: [{source, target}]`, or CSV with `source,target` and optional `sourceLabel,targetLabel` headers. CSV supports quoted commas, escaped quotes and quoted newlines. Limits are 100 KB, 200 unique nodes and 500 valid edges. Dangling references and duplicate JSON node IDs are rejected. Connections are displayed without directional arrows; layout distance has no semantic meaning. Dense graphs remain selectable through the full-label list. No graph dependency or external service was added.
