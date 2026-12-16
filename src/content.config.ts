@@ -7,6 +7,6 @@ const entries = defineCollection({ loader: glob({ pattern: '**/*.md', base: './s
  published: z.boolean().default(false), approved: z.boolean().default(false), date: z.coerce.date(), updated: z.coerce.date().optional(),
  author: z.string(), attribution: z.string(), sourceLocale: z.enum(['en-US','pt-BR']), translated: z.boolean().default(false),
  availability: z.string().optional(), links: z.array(z.object({label:z.string(),url:z.url()})).default([]),
- instrument: z.enum(['text-workbench','relationship-graph']).optional(),
+ instrument: z.enum(['text-workbench','relationship-graph','morphogenesis']).optional(),
  }) });
 export const collections = { entries };

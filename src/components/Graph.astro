@@ -8,10 +8,10 @@ const nodes=entries.map(e=>({id:e.data.key,label:e.data.title,url:entryPath(e)})
 const pairs=new Set<string>();const edges=entries.flatMap(e=>relatedEntries(e,all).flatMap(r=>{const key=[e.data.key,r.data.key].sort().join(':');if(pairs.has(key))return [];pairs.add(key);return [{source:e.data.key,target:r.data.key}];}));
 ---
 <section class="graph-tool" data-graph data-strings={JSON.stringify(t)}>
-<div class="actions"><button data-site>{t.site}</button><button data-reset>{t.clear}</button></div>
+<div class="actions"><button data-site>{t.site}</button><button data-reset>{t.clear}</button><button data-zoom="in">{t.zoomIn}</button><button data-zoom="out">{t.zoomOut}</button><button data-zoom="reset">{t.resetView}</button></div>
 <p data-graph-status role="status" aria-live="polite"></p>
 <svg class="graph-canvas" viewBox="0 0 700 560" aria-label={t.site} role="group"></svg>
-<label for="graph-node">{t.select}</label><select id="graph-node"></select>
+<label for="graph-filter">{t.filter}</label><input id="graph-filter" type="search"/><label for="graph-node">{t.select}</label><select id="graph-node"></select>
 <div data-detail></div>
 <details class="graph-import"><summary>{t.input}</summary><label for="graph-format">{t.format}</label><select id="graph-format"><option>JSON</option><option>CSV</option></select>
 <label for="graph-file">{t.file}</label><input id="graph-file" type="file" accept=".json,.csv,application/json,text/csv"/>

@@ -1,0 +1,63 @@
+---
+
+import {site} from '../config';
+import {ui,locales,pathFor,fullTitle,type Locale} from '../i18n';
+import {sections,entryPath,type Entry,type Section} from '../lib/content';
+
+import Filament from './Filament.astro';
+
+
+
+
+import '../styles/site.css';
+import '../styles/redesign.css';
+interface Props {locale:Locale;kind:string;all:Entry[];entry?:Entry}
+const {locale,kind,all,entry}=Astro.props;
+const t=ui[locale];
+const visible=all.filter(e=>e.data.locale===locale);
+const active=sections.filter(s=>visible.some(e=>e.data.section===s));
+const section=sections.includes(kind as Section)?kind as Section:undefined;
+const heading=entry?.data.title||(kind==='home'?t.intro:kind==='404'?t.noPage:kind==='site-info'?t.siteInfo:t[kind as keyof typeof t]||'');
+const descriptions:Record<string,string>={home:t.description,systems:t.systemIntro,elements:t.elementIntro,sandbox:t.sandboxIntro,profile:t.profileIntro,search:t.searchIntro,'site-info':t.aboutText,'404':t.noPageText,research:t.researchIntro,notes:t.notesIntro,initiatives:t.initiativesIntro};
+const description=entry?.data.summary||descriptions[kind]||t.directoryIntro;
+const title=kind==='home'?fullTitle(locale):`${heading} · ${fullTitle(locale)}`;
+const route=entry?`${entry.data.section}/${entry.data.slug}`:kind==='home'?'':kind;
+const canonical=new URL(kind==='404'&&locale==='en-US'?'/404.html':pathFor(locale,route),site.url).href;
+const alternates=locales.map(l=>{const translated=entry?all.find(e=>e.data.key===entry.data.key&&e.data.locale===l):undefined;return {locale:l,path:entry?(translated?entryPath(translated):undefined):pathFor(l,route)};}).filter(a=>a.path);
+const languageTargets=locales.map(l=>{
+ const a=alternates.find(a=>a.locale===l);
+ return {locale:l,path:a?.path||(entry?entryPath(entry):pathFor(l)),available:!!a};
+});
+const safeJSON=(value:unknown)=>JSON.stringify(value).replace(/</g,'\\u003c');
+---
+<!doctype html>
+<html lang={locale}>
+<head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>{title}</title><meta name="description" content={description}/><meta name="author" content={site.author}/>
+<meta name="theme-color" content="#080E0A"/>
+{kind==='404'?<meta name="robots" content="noindex,follow"/>:<link rel="canonical" href={canonical}/>}
+{kind!=='404'&&alternates.map(a=><link rel="alternate" hreflang={a.locale} href={new URL(a.path!,site.url).href}/>)}
+{kind!=='404'&&alternates.find(a=>a.locale==='en-US')&&<link rel="alternate" hreflang="x-default" href={new URL(alternates.find(a=>a.locale==='en-US')!.path!,site.url).href}/>}
+<meta property="og:type" content={entry?'article':'website'}/><meta property="og:site_name" content={fullTitle(locale)}/><meta property="og:title" content={title}/><meta property="og:description" content={description}/><meta property="og:url" content={canonical}/><meta property="og:locale" content={locale.replace('-','_')}/><meta property="og:locale:alternate" content={locale==='en-US'?'pt_BR':'en_US'}/>
+<meta property="og:image" content={`${site.url}/social-${locale}.png`}/><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/><meta property="og:image:alt" content={fullTitle(locale)}/>
+<meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content={title}/><meta name="twitter:description" content={description}/><meta name="twitter:image" content={`${site.url}/social-${locale}.png`}/>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg"/><link rel="alternate" type="application/rss+xml" title={fullTitle(locale)} href={`${locale==='pt-BR'?'/pt-br':''}/rss.xml`}/>
+<script type="application/ld+json" set:html={safeJSON({'@context':'https://schema.org','@type':'WebSite',name:fullTitle(locale),url:site.url+pathFor(locale),inLanguage:locale,author:{'@type':'Person',name:site.author,url:site.github}})}/>
+</head>
+<body data-kind={kind} data-section={entry?.data.section||kind} data-error={kind==='404'?'true':undefined}>
+<a class="skip" href="#main">{t.skip}</a>
+<div class="site-shell">
+<div class="topline"><a href={pathFor(locale)}><span>M:</span>// {t.index.toLocaleUpperCase(locale)}</a><span>{site.author} <span class="red-square" aria-hidden="true"></span></span></div>
+<header class="masthead">
+<a class="identity" href={pathFor(locale)}><span class="brand">{site.name}</span><span class="subtitle">{t.subtitle}</span></a>
+<p class="positioning">{t.positioning}</p>
+<Filament seed={23} />
+</header>
+<div class="nav-row"><nav aria-label={t.directory}><a aria-current={kind==='home'?'page':undefined} href={pathFor(locale)}>{t.index}</a>{active.map(s=><a aria-current={section===s||entry?.data.section===s?'page':undefined} href={pathFor(locale,s)}>{t[s]}</a>)}<a aria-current={kind==='profile'?'page':undefined} href={pathFor(locale,'profile')}>{t.profile}</a><a aria-current={kind==='search'?'page':undefined} href={pathFor(locale,'search')}>{t.search} <span aria-hidden="true">⌕</span></a></nav>
+<div class="languages" role="group" aria-label={t.language}>{languageTargets.map((target,i)=><>{i>0&&<span aria-hidden="true">/</span>}<a href={target.path+(target.locale==='en-US'&&target.path==='/'?'?lang=en-US':'')} lang={target.locale} hreflang={target.locale} data-locale-link={target.locale} aria-current={target.locale===locale?'true':undefined} title={!target.available?`${t.unavailable}: ${target.locale}`:undefined}>{target.locale==='en-US'?'EN':'PT-BR'}{!target.available&&<span class="fallback-label"> ({entry?.data.locale})</span>}</a></>)}</div></div>
+<slot/>
+<footer><span class="footer-identity">{site.name} <span>— {t.subtitle}</span><br/><small>{site.author} / {site.githubIdentity}</small></span><div><a href={site.github}>GitHub ↗</a><a href={site.contact}>{t.contact}</a><a href={`${locale==='pt-BR'?'/pt-br':''}/rss.xml`}>RSS</a><a href={pathFor(locale,'site-info')}>{t.siteInfo}</a></div></footer>
+</div>
+<script>import '../scripts/language';import '../scripts/search';</script>
+</body></html>

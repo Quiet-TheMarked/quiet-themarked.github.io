@@ -1,0 +1,4 @@
+export const simulationUI={
+'en-US':{pause:'Pause',resume:'Resume',reset:'Reset seed',regenerate:'Regenerate',open:'Open simulation',feed:'Feed F',kill:'Kill k',du:'Diffusion U',dv:'Diffusion V',speed:'Steps / frame',preset:'Preset',hint:'Drag to introduce V · Gray–Scott reaction–diffusion',labyrinth:'Labyrinth',spots:'Spots',coral:'Coral',initializing:'Developing the concentration field…',unavailable:'Canvas is unavailable. Try a browser with Canvas support.'},
+'pt-BR':{pause:'Pausar',resume:'Retomar',reset:'Restaurar semente',regenerate:'Regenerar',open:'Abrir simulação',feed:'Reposição F',kill:'Remoção k',du:'Difusão U',dv:'Difusão V',speed:'Etapas / quadro',preset:'Configuração',hint:'Arraste para introduzir V · Reação–difusão Gray–Scott',labyrinth:'Labirinto',spots:'Pontos',coral:'Coral',initializing:'Desenvolvendo o campo de concentrações…',unavailable:'Canvas indisponível. Tente um navegador com suporte a Canvas.'}
+};

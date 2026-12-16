@@ -1,0 +1,6 @@
+---
+const {seed=7}=Astro.props;let n=seed;const random=()=>{n=(n*1664525+1013904223)>>>0;return n/4294967296};const paths:{d:string,w:number}[]=[];
+function branch(x:number,y:number,angle:number,length:number,depth:number){if(depth<0)return;const ex=x+Math.cos(angle)*length,ey=y+Math.sin(angle)*length;paths.push({d:`M${x} ${y}Q${(x+ex)/2+random()*10} ${(y+ey)/2} ${ex} ${ey}`,w:.12+depth*.09});branch(ex,ey,angle+(random()-.5)*.6,length*.73,depth-1);if(depth>0)branch(ex,ey,angle+(random()>.5?1:-1)*(.5+random()*.8),length*(.4+random()*.3),depth-1)}
+branch(10,130,-.25,70,7);branch(200,120,-2.2,40,5);
+---
+<svg class="filament" viewBox="0 0 300 160" aria-hidden="true"><g fill="none" stroke="currentColor">{paths.map(p=><path d={p.d} stroke-width={p.w}/>)}</g></svg>
