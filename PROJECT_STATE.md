@@ -25,8 +25,14 @@ Initial live inspection: authenticated GitHub account Quiet-TheMarked; the targe
 - Layout checks at 320, 390, 768, 1024 and 1536 pixels found no horizontal overflow. English and Portuguese desktop/mobile screenshots were captured outside the public source tree.
 - Negative publication checks confirmed that either approval flag being false excludes entries from routes, search, feeds, sitemap and emitted scripts in both languages. A temporarily absent Portuguese translation produced an identified English fallback and no fabricated Portuguese page. Temporary fixtures were removed and the final site rebuilt.
 - New source and generated artifact disclosure scan: no matched credentials, environment files, workstation paths or provisional site identity. Dependency audit: zero vulnerabilities after pinning the patched transitive css-what parser.
-- GitHub repository created publicly with the Morphogenesis description and unchanged target namespace. Pages deployment is pending; a workflow is not evidence of a live deployment.
+- Live: https://quiet-themarked.github.io/ and https://quiet-themarked.github.io/pt-br/ . GitHub Pages reports `built`, workflow source and enforced HTTPS.
+- Official build and deployment succeeded: https://github.com/Quiet-TheMarked/quiet-themarked.github.io/actions/runs/49690049576 . GitHub initially enabled a legacy branch build automatically; its failing job was superseded by switching the Pages source to the verified Actions workflow.
+- Repeated all eight browser verification groups on the actual public site. Additional hosted checks passed for clipboard output in both locales, no Sandbox input transmission or storage, both social PNGs, localized error handling and HTTP 404 for unpublished Notes / Research paths.
+- Compared all 11 pre-existing repositories before and after: no visibility changes. The new public website repository is the only addition.
+- Added one website link within the existing GitHub profile README Links section, preserving its layout and other contents. Verified profile README commit: 44a26274fa6cce9199ea0a862a847374f4440a57.
 
 ## Remaining work
 
-Complete the first Pages deployment and repeat browser checks on the live URL. Existing repository privacy, implementation histories and remotes remain unchanged. Empty Notes and Research await separately authorized owner material; no placeholder entries are published.
+No remaining website identity or internationalization blocker was observed. Existing repository privacy, implementation histories and remotes remain unchanged. Empty Notes and Research await separately authorized owner material; no placeholder entries are published.
+
+The separate GitHub profile Website field remains blank: the authenticated CLI token lacks the required `user` scope, and browser access is unavailable. The owner can set Website to `https://quiet-themarked.github.io/` at https://github.com/settings/profile . The profile README already contains the working website link. No credentials or broader account permissions were requested.
