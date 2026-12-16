@@ -1,0 +1,13 @@
+---
+import {ui,type Locale} from '../i18n';
+const {locale}=Astro.props as {locale:Locale}; const t=ui[locale];
+---
+<section class="workbench" data-workbench data-locale={locale} data-strings={JSON.stringify(t)}>
+<label for="text-input">{t.textLabel}</label><p id="text-hint">{t.textHint}</p>
+<textarea id="text-input" rows="8" maxlength="100000" placeholder={t.inputPlaceholder} aria-describedby="text-hint"></textarea>
+<div class="actions"><button type="button" data-action="analyze">{t.analyze}</button><button type="button" data-action="dedupe">{t.dedupe}</button><button type="button" data-action="clear">{t.clear}</button></div>
+<p>{t.countHint}</p><p data-counts role="status" aria-live="polite"></p>
+<label for="text-output">{t.output}</label><textarea id="text-output" rows="6" readonly></textarea>
+<button type="button" data-action="copy">{t.copy}</button><p data-message role="status"></p>
+</section>
+<script>import '../scripts/workbench';</script>

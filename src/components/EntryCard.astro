@@ -1,0 +1,6 @@
+---
+import { entryPath, type Entry } from '../lib/content';
+import { ui } from '../i18n';
+const {entry} = Astro.props as {entry:Entry};
+---
+<article class="entry-card"><span class="eyebrow">{ui[entry.data.locale][entry.data.section]}</span><h2><a href={entryPath(entry)}>{entry.data.title}</a></h2><p>{entry.data.summary}</p></article>

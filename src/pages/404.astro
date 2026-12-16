@@ -1,0 +1,6 @@
+---
+import Page from '../components/Page.astro';
+import { publicEntries } from '../lib/content';
+const all = await publicEntries();
+---
+<Page locale="en-US" kind="404" all={all} />
