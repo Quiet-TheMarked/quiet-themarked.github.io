@@ -1,8 +1,9 @@
 ---
+import Elements from './Elements.astro';
 import SiteShell from './SiteShell.astro';import Home from './Home.astro';import Directory from './Directory.astro';import Detail from './Detail.astro';import Profile from './Profile.astro';import Search from './Search.astro';import type {Entry} from '../lib/content';import type {Locale} from '../i18n';import {ui,pathFor} from '../i18n';
 interface Props {locale:Locale;kind:string;all:Entry[];entry?:Entry}
 const {locale,kind,all,entry}=Astro.props;const t=ui[locale];
 ---
 <SiteShell {...Astro.props}>
-{kind==='home'?<Home locale={locale} all={all}/>:entry?<Detail locale={locale} entry={entry} all={all}/>:kind==='profile'?<Profile locale={locale} all={all}/>:kind==='search'?<Search locale={locale} all={all}/>:['systems','elements','sandbox','research','notes','initiatives'].includes(kind)?<Directory locale={locale} kind={kind} all={all}/>:<main id="main" class="reading-layout"><h1>{kind==='404'?t.noPage:t.siteInfo}</h1><p>{kind==='404'?t.noPageText:t.aboutText}</p><a href={pathFor(locale)}>{t.back} →</a></main>}
+{kind==='home'?<Home locale={locale} all={all}/>:entry?<Detail locale={locale} entry={entry} all={all}/>:kind==='profile'?<Profile locale={locale} all={all}/>:kind==='search'?<Search locale={locale} all={all}/>:kind==='elements'?<Elements locale={locale} all={all}/>:['systems','sandbox','research','notes','initiatives'].includes(kind)?<Directory locale={locale} kind={kind} all={all}/>:<main id="main" class="reading-layout"><h1>{kind==='404'?t.noPage:t.siteInfo}</h1><p>{kind==='404'?t.noPageText:t.aboutText}</p><a href={pathFor(locale)}>{t.back} →</a></main>}
 </SiteShell>

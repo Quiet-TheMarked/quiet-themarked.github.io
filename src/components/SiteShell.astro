@@ -4,13 +4,14 @@ import {site} from '../config';
 import {ui,locales,pathFor,fullTitle,type Locale} from '../i18n';
 import {sections,entryPath,type Entry,type Section} from '../lib/content';
 
-import Filament from './Filament.astro';
+
 
 
 
 
 import '../styles/site.css';
 import '../styles/redesign.css';
+import '../styles/refinement.css';
 interface Props {locale:Locale;kind:string;all:Entry[];entry?:Entry}
 const {locale,kind,all,entry}=Astro.props;
 const t=ui[locale];
@@ -52,7 +53,7 @@ const safeJSON=(value:unknown)=>JSON.stringify(value).replace(/</g,'\\u003c');
 <header class="masthead">
 <a class="identity" href={pathFor(locale)}><span class="brand">{site.name}</span><span class="subtitle">{t.subtitle}</span></a>
 <p class="positioning">{t.positioning}</p>
-<Filament seed={23} />
+
 </header>
 <div class="nav-row"><nav aria-label={t.directory}><a aria-current={kind==='home'?'page':undefined} href={pathFor(locale)}>{t.index}</a>{active.map(s=><a aria-current={section===s||entry?.data.section===s?'page':undefined} href={pathFor(locale,s)}>{t[s]}</a>)}<a aria-current={kind==='profile'?'page':undefined} href={pathFor(locale,'profile')}>{t.profile}</a><a aria-current={kind==='search'?'page':undefined} href={pathFor(locale,'search')}>{t.search} <span aria-hidden="true">⌕</span></a></nav>
 <div class="languages" role="group" aria-label={t.language}>{languageTargets.map((target,i)=><>{i>0&&<span aria-hidden="true">/</span>}<a href={target.path+(target.locale==='en-US'&&target.path==='/'?'?lang=en-US':'')} lang={target.locale} hreflang={target.locale} data-locale-link={target.locale} aria-current={target.locale===locale?'true':undefined} title={!target.available?`${t.unavailable}: ${target.locale}`:undefined}>{target.locale==='en-US'?'EN':'PT-BR'}{!target.available&&<span class="fallback-label"> ({entry?.data.locale})</span>}</a></>)}</div></div>

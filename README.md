@@ -53,11 +53,23 @@ The public site source is intentionally public. Project implementations and thei
 
 The site uses system fonts, no analytics and no external client-side dependencies. Language preference is the only persistent storage used by this site. Hosting remains subject to GitHub's own operation.
 
-## Relationship Graph Explorer
+## Document → Canvas (replaces the Relationship Graph Explorer)
 
-Available at `/sandbox/relationship-graph/` and `/pt-br/sandbox/relationship-graph/`. The instrument derives nodes and deduplicated relationships from approved published content in the selected language. A circular SVG graph, keyboard controls, a full-label selector and neighbor buttons support exploration. Imported data stays in browser memory and is never persisted or uploaded. Imported URL properties are discarded.
+The existing `/sandbox/relationship-graph/` and Portuguese route now host an automatic Markdown/HTML-to-`.canvas` converter. The retained slug preserves existing links; it no longer opens a website relationship graph. Paste text or select a local file, inspect the preview and download JSON Canvas 1.0. Markdown headings produce parent/child relationships; documents without headings produce sequential paragraph nodes. Fenced code and frontmatter text are preserved. HTML is parsed in an inert template and only textual structure is exported; scripts, CSS, embedded resources and executable links are excluded. No source resources are fetched.
 
-Import JSON with `nodes: [{id, label?}]` and `edges: [{source, target}]`, or CSV with `source,target` and optional `sourceLabel,targetLabel` headers. CSV supports quoted commas, escaped quotes and quoted newlines. Limits are 100 KB, 200 unique nodes and 500 valid edges. Dangling references and duplicate JSON node IDs are rejected. Connections are displayed without directional arrows; layout distance has no semantic meaning. Dense graphs remain selectable through the full-label list. No graph dependency or external service was added.
+`src/lib/document-canvas.ts` handles conversion. Limits: 500 KB source, 150 nodes, 150,000 text characters. Documents beyond those bounds are rejected rather than truncated. Output is a deterministic generated layout and does not claim inferred semantic relationships or owner-authored Canvas geometry. The downloaded file was structurally verified against JSON Canvas 1.0; automated browser verification does not establish manual acceptance inside every compatible application.
+
+## Text conversions and encryption
+
+The Text Workbench retains counts and deduplication and adds UTF-8 Base64, hexadecimal and URL encoding/decoding, SHA-256, and Web Crypto AES-256-GCM encryption/decryption. Encoding is not encryption; a digest is one-way. The version-1 encrypted JSON envelope includes its algorithm/KDF identifiers, fixed PBKDF2-SHA-256 iteration count (600,000), a fresh 16-byte salt, a fresh 12-byte IV and ciphertext with a 128-bit authentication tag. The passphrase is not exported. Decryption accepts only this explicit envelope format. Limits are 500 KB input and 200 KB encryption plaintext. Use a passphrase of at least 12 characters, and retain it separately from the envelope.
+
+All operations run in memory. Clear removes both editors and the passphrase and prevents a pending result from repopulating them. Inputs, passphrases and imported documents are not uploaded, logged or persisted by the site. Encryption uses HTTPS/localhost Web Crypto support. Implementations live in `src/lib/text-conversions.ts` and `src/scripts/workbench.ts`; interface strings are centralized in `src/tool-i18n.ts`.
+
+## Elements and project media
+
+Elements now uses a searchable/filterable library with topic buttons, project-source filtering, expandable previews and substantive detail pages; it no longer embeds the low-utility relationship graph. Seven new technical references were grounded in the public READMEs of LACUNA, Vitrine Digital, RoleProwl and Bract Ledger, plus this site's implemented converter, and are attributed as AI-assisted references rather than owner Notes or original Research. Keep provenance and distinguish a documented design from an implemented capability.
+
+`src/project-media.ts` explicitly assigns each approved image to a project. pdf2video uses the real Pale interface; Bract Ledger uses the owner-supplied design review board, labeled as design studies. Neither is assigned to RoleProwl. RoleProwl remains a separate text presentation reflecting the public foundation README. Repeated procedural branch graphics are no longer rendered. No private repository was accessed for this update.
 
 ## QTM-WEB-003 layouts and simulation
 

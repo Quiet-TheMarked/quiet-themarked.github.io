@@ -28,13 +28,11 @@
       "url": "https://github.com/Quiet-TheMarked/roleprowl"
     }
   ],
-  "availability": "In development; access depends on product configuration."
+  "availability": "Public foundation; product workflows are not implemented in this snapshot."
 }
 ---
-## Candidate-controlled application work
+## Public project scope
 
-RoleProwl organizes job discovery, fit evaluation, application preparation and outcome tracking. Candidate facts remain distinct from generated suggestions so that a proposed statement can be reviewed against its evidence.
+RoleProwl aims to organize job discovery, fit evaluation and application preparation under candidate control. The public README inspected describes the RP-001 foundation and homepage; it explicitly states that product workflows are not implemented in that snapshot.
 
-## Scope and limits
-
-Application preparation does not establish employer acceptance or a submitted application. Access to authenticated workflows depends on the product configuration and its external integrations. Consult the public project documentation for current setup and availability.
+The proposed structure separates interface, use cases, domain and external adapters. This documents architectural direction, not submitted applications or production readiness.

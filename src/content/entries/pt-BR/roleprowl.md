@@ -28,13 +28,11 @@
       "url": "https://github.com/Quiet-TheMarked/roleprowl"
     }
   ],
-  "availability": "Em desenvolvimento; o acesso depende da configuração do produto."
+  "availability": "Fundação pública; fluxos do produto ainda não implementados nessa versão."
 }
 ---
-## Candidaturas sob controle do candidato
+## Escopo do projeto público
 
-RoleProwl organiza a descoberta de vagas, a avaliação de compatibilidade, a preparação de candidaturas e o acompanhamento de resultados. Os fatos sobre o candidato permanecem separados das sugestões geradas, permitindo revisar uma afirmação proposta com base em suas evidências.
+RoleProwl se propõe a organizar descoberta de vagas, avaliação de compatibilidade e preparação de candidaturas sob controle do candidato. O README público consultado descreve a fundação RP-001 e a página inicial; ele afirma explicitamente que os fluxos do produto ainda não foram implementados nessa versão.
 
-## Escopo e limites
-
-Preparar uma candidatura não comprova a aceitação pelo empregador nem o envio da candidatura. O acesso aos fluxos autenticados depende da configuração do produto e de suas integrações externas. Consulte a documentação pública do projeto para informações atuais de configuração e disponibilidade.
+A organização proposta separa interface, casos de uso, domínio e adaptadores externos. Isso documenta a direção arquitetural, não comprova candidaturas enviadas ou prontidão para produção.

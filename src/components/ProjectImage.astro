@@ -1,0 +1,5 @@
+---
+import {projectMedia} from '../project-media';import type {Locale} from '../i18n';
+const {project,locale}=Astro.props as {project:string;locale:Locale};const image=projectMedia[project];
+---
+{image?<figure class="project-image"><img src={image.src} alt={locale==='pt-BR'?image.pt:image.en} loading="lazy"/><figcaption>{locale==='pt-BR'?image.pt:image.en}</figcaption></figure>:<div class="project-wordmark"><span>{project==='roleprowl'?'RoleProwl':project}</span><small>{locale==='pt-BR'?'Documentação pública do projeto':'Public project documentation'}</small></div>}

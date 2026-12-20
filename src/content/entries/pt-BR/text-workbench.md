@@ -5,7 +5,7 @@
   "section": "sandbox",
   "slug": "text-workbench",
   "title": "Bancada de texto",
-  "summary": "Conte palavras e caracteres, examine linhas e remova linhas duplicadas localmente.",
+  "summary": "Contagem, remoção de duplicatas, codificações, SHA-256 e criptografia AES-GCM local.",
   "topics": [
     "text",
     "automation"
@@ -21,11 +21,16 @@
   "sourceLocale": "en-US",
   "translated": true,
   "links": [],
-  "instrument": "text-workbench"
+  "instrument": "text-workbench",
+  "updated": "2026-12-20"
 }
 ---
 ## Examine um bloco de texto
 
-Cole um texto abaixo para contar caracteres, palavras e linhas não vazias. Remova linhas duplicadas para obter uma lista ordenada com cada linha, sem espaços nas extremidades, uma única vez. Copie o resultado quando estiver pronto.
+Use o editor de entrada acima para contar caracteres, palavras e linhas não vazias. Remova linhas duplicadas para obter uma lista ordenada com cada linha, sem espaços nas extremidades, uma única vez. Copie o resultado quando estiver pronto.
 
 Caracteres são contados como pontos de código Unicode. As palavras seguem as regras de segmentação do idioma selecionado. A comparação de duplicatas diferencia maiúsculas de minúsculas. As contagens são descritivas e não constituem uma análise linguística.
+
+## Conversões e criptografia
+
+Converta texto UTF-8 para Base64, hexadecimal ou codificação URL e de volta. Calcule SHA-256 ou criptografe/descriptografe texto usando AES-256-GCM do Web Crypto. O envelope JSON contém versão, parâmetros, salt, IV e texto cifrado; preserve-o inteiro. A frase secreta não é incluída. Codificação não é criptografia, e um resumo SHA-256 não pode ser convertido de volta ao texto.

@@ -1,12 +1,13 @@
 ---
+import {conversionUI} from '../tool-i18n';
 import {ui,type Locale} from '../i18n';
-const {locale}=Astro.props as {locale:Locale}; const t=ui[locale];
+const {locale}=Astro.props as {locale:Locale}; const t=ui[locale];const c=conversionUI[locale];
 ---
-<section class="workbench" data-workbench data-locale={locale} data-strings={JSON.stringify(t)}>
+<section class="workbench" data-workbench data-locale={locale} data-strings={JSON.stringify(t)} data-conversions={JSON.stringify(c)}>
 <label for="text-input">{t.textLabel}</label><p id="text-hint">{t.textHint}</p>
-<textarea id="text-input" rows="8" maxlength="100000" placeholder={t.inputPlaceholder} aria-describedby="text-hint"></textarea>
+<textarea id="text-input" rows="8" maxlength="500000" placeholder={t.inputPlaceholder} aria-describedby="text-hint"></textarea>
 <div class="actions"><button type="button" data-action="analyze">{t.analyze}</button><button type="button" data-action="dedupe">{t.dedupe}</button><button type="button" data-action="clear">{t.clear}</button></div>
-<p>{t.countHint}</p><p data-counts role="status" aria-live="polite"></p>
+<section class="conversion-controls"><h2>{c.label}</h2><label for="text-operation">{c.operation}</label><select id="text-operation">{(['base64encode','base64decode','hexencode','hexdecode','uriencode','uridecode','sha256','encrypt','decrypt'] as const).map(op=><option value={op}>{c[op]}</option>)}</select><div data-password-area hidden><label for="text-password">{c.password}</label><input id="text-password" type="password" autocomplete="off" minlength="12" maxlength="1024"/></div><div class="actions"><button data-action="convert">{c.run}</button><button data-action="use-output">{c.use}</button><button data-action="download-output">{c.download}</button></div><p>{c.hint}</p><p>{locale==='pt-BR'?'Limites: entrada de 500 KB; texto a criptografar de 200 KB.':'Limits: 500 KB input; 200 KB plaintext for encryption.'}</p><p>{c.privacy}</p></section><p>{t.countHint}</p><p data-counts role="status" aria-live="polite"></p>
 <label for="text-output">{t.output}</label><textarea id="text-output" rows="6" readonly></textarea>
 <button type="button" data-action="copy">{t.copy}</button><p data-message role="status"></p>
 </section>

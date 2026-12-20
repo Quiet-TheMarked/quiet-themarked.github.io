@@ -4,15 +4,15 @@
   "locale": "pt-BR",
   "section": "sandbox",
   "slug": "relationship-graph",
-  "title": "Explorador de relações",
-  "summary": "Explore relações publicadas ou importe grafos JSON e CSV, apenas no navegador.",
+  "title": "Documento → Canvas",
+  "summary": "Converta Markdown ou HTML em um arquivo .canvas com seções, hierarquia e prévia editável no Obsidian.",
   "topics": [
     "text",
     "automation"
   ],
   "related": [
-    "provenance",
-    "retrieval"
+    "document-to-canvas",
+    "text-normalization"
   ],
   "published": true,
   "approved": true,
@@ -22,11 +22,12 @@
   "sourceLocale": "en-US",
   "translated": true,
   "links": [],
-  "instrument": "relationship-graph"
+  "instrument": "relationship-graph",
+  "updated": "2026-12-20"
 }
 ---
-Explore as relações entre entradas publicadas do site. Selecione um nó para destacar seus vizinhos e abrir o conteúdo relacionado. Você também pode colar ou abrir dados próprios. Nenhum dado é enviado ou armazenado.
+## De documento a espaço visual
 
-JSON: `{"nodes":[{"id":"a","label":"A"},{"id":"b","label":"B"}],"edges":[{"source":"a","target":"b"}]}`. CSV: cabeçalho `source,target`, com rótulos opcionais `sourceLabel,targetLabel`. Campos entre aspas, vírgulas e quebras de linha são aceitos. Limites: 200 nós, 500 arestas e 100 KB. A disposição circular mostra conexões, não distância semântica.
+Cole um documento ou abra um arquivo .md, .markdown, .html ou .htm. A conversão é automática: títulos viram nós, o texto permanece associado à seção e a hierarquia gera conexões. Sem títulos, parágrafos viram nós em sequência. Baixe o resultado como .canvas e abra-o no Obsidian ou em outro aplicativo compatível com JSON Canvas.
 
-As conexões são exibidas sem setas de direção. Em grafos densos, use a lista de nós para selecionar rótulos completos.
+HTML é lido em um template inerte: scripts, estilos e recursos incorporados não são executados ou carregados. A estrutura e o texto são preservados; CSS, imagens, layouts e anexos não são copiados. Links permanecem como texto Markdown, sem acesso às páginas de destino. Limites: 500 KB, 150 nós e 150.000 caracteres de texto. Documentos maiores são recusados em vez de truncados silenciosamente. Todo o processamento é local.

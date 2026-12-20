@@ -1,0 +1,11 @@
+---
+import {canvasUI} from '../tool-i18n';import type {Locale} from '../i18n';const {locale}=Astro.props as {locale:Locale};const t=canvasUI[locale];
+---
+<section class="canvas-converter" data-canvas-converter data-strings={JSON.stringify(t)}>
+<p class="converter-intro">{t.intro}</p><p class="tool-privacy">{t.privacy}</p>
+<div class="converter-toolbar"><label>{t.file}<input id="document-file" type="file" accept=".md,.markdown,.html,.htm,text/markdown,text/html"/></label><label>{t.format}<select id="document-format"><option value="auto">{t.auto}</option><option value="md">Markdown</option><option value="html">HTML</option></select></label><button data-document-example>{t.example}</button></div>
+<div class="converter-editors"><label>{t.input}<textarea id="document-input" rows="17" spellcheck="false" maxlength="500000"></textarea></label><div><h2>{t.preview}</h2><svg class="document-preview" viewBox="0 0 800 500" aria-label={t.preview}></svg><p data-document-status role="status" aria-live="polite">{t.empty}</p></div></div>
+<p>{t.structure}</p><div class="download-bar"><label>{t.name}<input id="document-name" value="document.canvas" maxlength="100"/></label><button data-document-download disabled>{t.download}</button></div>
+<details><summary>{t.output}</summary><textarea id="document-output" rows="12" readonly aria-label={t.output}></textarea></details>
+</section>
+<script>import '../scripts/canvas-converter';</script>

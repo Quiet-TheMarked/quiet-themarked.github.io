@@ -4,15 +4,15 @@
   "locale": "en-US",
   "section": "sandbox",
   "slug": "relationship-graph",
-  "title": "Relationship Graph Explorer",
-  "summary": "Explore published relationships or import JSON and CSV graphs, entirely in your browser.",
+  "title": "Document → Canvas",
+  "summary": "Convert Markdown or HTML into a .canvas file with sections, hierarchy and an Obsidian-ready preview.",
   "topics": [
     "text",
     "automation"
   ],
   "related": [
-    "provenance",
-    "retrieval"
+    "document-to-canvas",
+    "text-normalization"
   ],
   "published": true,
   "approved": true,
@@ -22,11 +22,12 @@
   "sourceLocale": "en-US",
   "translated": false,
   "links": [],
-  "instrument": "relationship-graph"
+  "instrument": "relationship-graph",
+  "updated": "2026-12-20"
 }
 ---
-Explore relationships between published site entries. Select a node to highlight its neighbors and open related content. You can also paste or open your own data. Nothing is transmitted or stored.
+## From document to visual space
 
-JSON: `{"nodes":[{"id":"a","label":"A"},{"id":"b","label":"B"}],"edges":[{"source":"a","target":"b"}]}`. CSV: header `source,target`, with optional `sourceLabel,targetLabel`. Quoted fields, commas and line breaks are supported. Limits: 200 nodes, 500 edges and 100 KB. The circular layout represents connections, not semantic distance.
+Paste a document or open a .md, .markdown, .html or .htm file. Conversion is automatic: headings become nodes, text stays with its section and hierarchy generates connections. Without headings, paragraphs become sequential nodes. Download the .canvas result and open it in Obsidian or another JSON Canvas-compatible application.
 
-Connections are displayed without directional arrows. For dense graphs, use the node selector to find full labels.
+HTML is read in an inert template: scripts, styles and embedded resources are not executed or loaded. Structure and text are preserved; CSS, images, layouts and attachments are not copied. Links remain Markdown text without fetching their destinations. Limits: 500 KB, 150 nodes and 150,000 text characters. Larger documents are rejected rather than silently truncated. All processing is local.
