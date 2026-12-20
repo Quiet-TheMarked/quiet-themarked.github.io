@@ -5,3 +5,12 @@
 /* The retired graph workspace must not place converter labels into its sidebar. */
 .workspace-relationship-graph .canvas-converter .converter-editors>label{grid-column:1;grid-row:1}.workspace-relationship-graph .canvas-converter .converter-editors>div{grid-column:2;grid-row:1}.canvas-converter .converter-toolbar label,.canvas-converter .download-bar label{grid-column:auto}.conversion-controls .actions{grid-row:auto}.element-record footer{min-height:90px}
 @media(max-width:700px){.workspace-relationship-graph .canvas-converter .converter-editors>label,.workspace-relationship-graph .canvas-converter .converter-editors>div{grid-column:auto;grid-row:auto}}
+
+/* Let the existing computational field absorb the desktop row's spare height. */
+@media(min-width:701px){
+  .home-composition>main{display:flex;flex-direction:column;min-width:0}
+  .home-composition>main>.simulation{display:flex;flex-direction:column;flex:1 0 auto}
+  .home-composition>main>.simulation>.simulation-field{flex:1 0 400px;min-height:400px}
+  .home-composition>main>.simulation>.simulation-field>canvas{position:absolute;inset:0;width:100%;height:100%}
+  .home-composition>main>.section-grid{flex-shrink:0}
+}
